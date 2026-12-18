@@ -1,4 +1,15 @@
 # 2048
+
+> [!NOTE]
+> This is a fork of the original [gabrielecirulli/2048](https://github.com/gabrielecirulli/2048). The game code is unchanged; the only addition is packaging it as a Docker image.
+>
+> ```
+> docker build -t 2048 .
+> docker run -p 8080:8080 2048
+> ```
+>
+> Then browse to http://localhost:8080.
+
 A small clone of [1024](https://play.google.com/store/apps/details?id=com.veewo.a1024), based on [Saming's 2048](http://saming.fr/p/2048/) (also a clone). 2048 was indirectly inspired by [Threes](https://asherv.com/threes/).
 
 Made just for fun. [Play it here!](http://gabrielecirulli.github.io/2048/)
