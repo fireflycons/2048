@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [master]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check VERSION format
+        run: grep -Eq '^[0-9]+\.[0-9]+$' <(tr -d '[:space:]' < VERSION) || { echo "VERSION must be MAJOR.MINOR"; exit 1; }
+
+      - uses: docker/setup-buildx-action@v4
+
+      - name: Build image
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          load: true
+          tags: 2048:ci
+
+      - name: Smoke test
+        run: |
+          docker run -d --name app -p 8080:8080 2048:ci
+          for p in / /js/application.js /style/main.css; do
+            curl -fsS --retry 5 --retry-connrefused -o /dev/null "http://localhost:8080$p"
+            echo "OK $p"
+          done
+          docker rm -f app
